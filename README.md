@@ -60,74 +60,6 @@ xgboost         3.0.2
 This project mainly contains the following parts.
 
 ```
-├── Graph_informed_data_preparation/                 # Data and demos for biological entity-specific classification and regression
-│
-│   ├── qualitative_data_for_modeling/               # Raw modeling data for 74 biological entities, represented by PaDEL-derived molecular descriptors/fingerprints
-│   │   ├── event_7-abortion_finger.csv              # Event 7: abortion
-│   │   ├── event_47-adrenal_histop_finger.csv       # Event 47: adrenal histopathology
-│   │   ├── event_<ID>-<biological_entity>_finger.csv
-│   │   │                                            # Naming format: event_ID-biological_entity_finger.csv
-│   │   └── ...                                      # One file per biological entity
-│
-│   ├── demo_data_cleaning_pipeline/                 # Complete example of the data-cleaning and preprocessing workflow using biological entity 7 (abortion)
-│   │   ├── edkgdl_data_pipeline.py                  # Data cleaning, feature selection, standardization, train/test splitting, and resampling pipeline
-│   │   ├── event_7-abortion_finger-2.csv            # Feature matrix after data cleaning and feature selection
-│   │   ├── event_7-abortion_finger-3.csv            # Corresponding target labels after data cleaning
-│   │   ├── event_7-abortion_finger-Xtrain.csv       # Standardized training features before SMOTE
-│   │   ├── event_7-abortion_finger-Xtrain_.csv      # SMOTE-resampled training features
-│   │   ├── event_7-abortion_finger-Xtest.csv        # Standardized held-out test features
-│   │   ├── event_7-abortion_finger-Ytrain.csv       # Training labels before SMOTE
-│   │   ├── event_7-abortion_finger-Ytrain_.csv      # SMOTE-resampled training labels
-│   │   └── event_7-abortion_finger-Ytest.csv        # Held-out test labels
-│
-│   ├── quantitative_data_for_modeling/              # Cleaned and preprocessed modeling data for 52 biological entity-specific regression tasks, ready for direct model training
-│   │   ├── Event_47-Xtrain.csv                      # Training features for biological entity 47
-│   │   ├── Event_47-Ytrain.csv                      # Training targets for biological entity 47
-│   │   ├── Event_47-Xtest.csv                       # Test features for biological entity 47
-│   │   ├── Event_47-Ytest.csv                       # Test targets for biological entity 47
-│   │   ├── Event_<ID>-Xtrain.csv                    # Naming format for training features
-│   │   ├── Event_<ID>-Ytrain.csv                    # Naming format for training targets
-│   │   ├── Event_<ID>-Xtest.csv                     # Naming format for test features
-│   │   ├── Event_<ID>-Ytest.csv                     # Naming format for test targets
-│   │   └── ...                                      # Four files for each of the 52 biological entities with quantitative data
-│
-│   ├── demo_biological_entity_classifier/           # Complete example of biological entity-specific qualitative classification using processed demo data
-│   │   ├── edkgdl_biological_entity_classifier.py   # Training, hyperparameter optimization, evaluation, and model-export code for five classifiers
-│   │   ├── predictive performance.csv               # Held-out test-set performance summary for the five classification algorithms
-│   │   └── model_outputs/                           # Cross-validation results and trained models for each classifier
-│   │       ├── cv_results_RandomForest.csv          # Grid-search cross-validation results for Random Forest
-│   │       ├── cv_results_LinearSVC.csv             # Grid-search cross-validation results for Linear SVC
-│   │       ├── cv_results_DecisionTree.csv          # Grid-search cross-validation results for Decision Tree
-│   │       ├── cv_results_GaussianNB.csv            # Cross-validation results for Gaussian Naive Bayes
-│   │       ├── cv_results_KNeighbors.csv            # Grid-search cross-validation results for K-Nearest Neighbors
-│   │       ├── model_RandomForest.pkl               # Best trained Random Forest model
-│   │       ├── model_LinearSVC.pkl                  # Best trained Linear SVC model
-│   │       ├── model_DecisionTree.pkl               # Best trained Decision Tree model
-│   │       ├── model_GaussianNB.pkl                 # Best trained Gaussian Naive Bayes model
-│   │       └── model_KNeighbors.pkl                 # Best trained K-Nearest Neighbors model
-│
-│   └── demo_biological_entity_regressor/            # Complete example of biological entity-specific quantitative regression using processed Event 47 data
-│       ├── edkgdl_biological_entity_regressor.py    # Training, hyperparameter optimization, evaluation, visualization, and model-export code for five regressors
-│       ├── predictive performance (regression).csv  # Held-out test-set performance summary for the five regression algorithms
-│       └── regression_outputs/                      # Cross-validation results, trained models, and parity plots for each regressor
-│           ├── cv_results_RandomForestRegressor.csv
-│           │                                        # Grid-search cross-validation results for Random Forest regression
-│           ├── cv_results_DecisionTreeRegressor.csv
-│           │                                        # Grid-search cross-validation results for Decision Tree regression
-│           ├── cv_results_XGBRegressor.csv          # Grid-search cross-validation results for XGBoost regression
-│           ├── cv_results_KNeighborsRegressor.csv   # Grid-search cross-validation results for K-Nearest Neighbors regression
-│           ├── cv_results_SVR.csv                   # Grid-search cross-validation results for Support Vector Regression
-│           ├── model_RandomForestRegressor.pkl      # Best trained Random Forest regression model
-│           ├── model_DecisionTreeRegressor.pkl      # Best trained Decision Tree regression model
-│           ├── model_XGBRegressor.pkl               # Best trained XGBoost regression model
-│           ├── model_KNeighborsRegressor.pkl        # Best trained K-Nearest Neighbors regression model
-│           ├── model_SVR.pkl                        # Best trained Support Vector Regression model
-│           ├── parity_RandomForestRegressor.png     # Measured-versus-predicted plots for training and test sets
-│           ├── parity_DecisionTreeRegressor.png     # Measured-versus-predicted plots for training and test sets
-│           ├── parity_XGBRegressor.png              # Measured-versus-predicted plots for training and test sets
-│           ├── parity_KNeighborsRegressor.png       # Measured-versus-predicted plots for training and test sets
-│           └── parity_SVR.png                       # Measured-versus-predicted plots for training and test sets
-│
 ├── Qualitative_EDKG_guided_classification/          # Causality-integrated graph learning for qualitative EDC prediction
 │
 │   ├── edkgdl_train_with_external_validation.py     # Primary EDKG-DL training, hyperparameter optimization, internal holdout evaluation, and independent external validation
@@ -164,10 +96,6 @@ This project mainly contains the following parts.
 │   │   ├── internal_20pct_test_metrics.csv          # Performance on the held-out internal test set from the 891-compound modeling cohort
 │   │   ├── independent_external_12_metrics.csv      # Performance on the independent external validation set of 12 compounds
 │   │   └── ...                                      # Additional generated files, including predictions, trained models, training histories, hyperparameter-search results, dataset-role assignments, and run configurations
-│
-│
-└── Quantitative_EDKG_guided_regression/
-    └── README.txt                                   # AO prioritization and mechanistic backtracking
 ```
 
 
